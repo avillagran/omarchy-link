@@ -20,6 +20,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Commons
 import qs.Ui
+import "download.js" as Download
 
 Panel {
   id: root
@@ -258,12 +259,10 @@ Panel {
   }
 
   function downloadFile(path, name) {
-    // bash expands $HOME; mkdir -p so first download never fails.
     const url = base() + "/omarchy/file?path=" + encodeURIComponent(path)
-    dlProc.command = ["bash", "-c",
-      "mkdir -p \"$HOME/Downloads\" && curl -sSL -o \"$HOME/Downloads/" + name + "\" \"" + url + "\""]
+    dlProc.command = Download.command(Quickshell.env("HOME"), url, name)
     dlProc.running = true
-    log("downloading " + name)
+    log("downloading " + Download.safeName(name))
   }
   Process { id: dlProc; running: false; command: ["true"]
     onExited: function (code) { log(code === 0 ? "download ok" : "download failed: " + code) } }

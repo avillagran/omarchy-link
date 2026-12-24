@@ -23,6 +23,12 @@ real OhmLauncher phone, without guessing the API.
 - If the panel throws a QML error, the contract/UI is wrong — fix the QML, not
   the phone.
 
+Download command tests:
+
+```bash
+QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tst_download.qml
+```
+
 ## End-to-end test (with phone)
 1. On the phone, open the Omarchy connect dialog and note the `ohm://<ip>:8753`.
 2. In the plugin panel, call `setPeer("ohm://<ip>:8753")` then `connect()`.
