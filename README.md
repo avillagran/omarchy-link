@@ -43,6 +43,7 @@ Panel.qml          # loaded internally via Loader (root type `Panel`)
 link_server.py     # local link state, theme sync, and message forwarding
 omarchy_notify.py  # CLI sender for Hermes and desktop automation
 README.md          # this file
+download.js        # safe download command for phone files
 TESTING.md         # end-to-end verification guide
 examples/minimal/  # minimal BarWidget+Panel starter
 ```
